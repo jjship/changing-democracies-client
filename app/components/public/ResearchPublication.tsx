@@ -3,7 +3,7 @@
 import { FC } from "react";
 import Title from "./Title";
 import { useTranslation } from "@/translation/TranslationContext";
-import { storageFileUrl } from "@/utils/storage";
+import { DownloadButton } from "./DownloadButton";
 
 const ResearchPublication: FC = () => {
   const { dictionary: dict } = useTranslation();
@@ -17,14 +17,10 @@ const ResearchPublication: FC = () => {
         <p className="mb-4 italic">{dict.researchPublication.lead}</p>
         <p className="mb-3">{dict.researchPublication.p1}</p>
 
-        <a
-          href={storageFileUrl("research/Changing-Democraties-WEB02.pdf")}
-          className="inline-block rounded bg-darkRed px-4 py-2 text-white"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {dict.researchPublication.download}
-        </a>
+        <DownloadButton
+          path="research/Changing-Democraties-WEB02.pdf"
+          label={dict.researchPublication.download}
+        />
       </div>
     </>
   );
