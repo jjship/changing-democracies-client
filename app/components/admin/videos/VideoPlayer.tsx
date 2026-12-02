@@ -7,7 +7,7 @@ export default function VideoPlayer({
   videoId: string;
   auto?: boolean;
 }) {
-  const src = `https://iframe.mediadelivery.net/embed/${
+  const src = `https://player.mediadelivery.net/embed/${
     process.env.NEXT_PUBLIC_LIBRARY_ID
   }/${videoId}?autoplay=${auto ?? "false"}`;
   return (
