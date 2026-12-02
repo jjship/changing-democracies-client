@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import roundPhoto from "@/public/photo in circle.png";
 import { useTranslation } from "@/translation/TranslationContext";
+import { storageFileUrl } from "@/utils/storage";
 export default function Contact() {
   const { dictionary: dict } = useTranslation();
   return (
@@ -46,7 +47,7 @@ export default function Contact() {
       <div className="relative z-20 mt-6 max-w-max border-solid border-white md:mx-auto md:w-full xl:mt-40">
         <span className="leading-6 text-purple_lightest_bg md:text-2xl xl:text-[2.125rem] xl:leading-10">
           <a
-            href={`https://${process.env.NEXT_PUBLIC_STORAGE_PULL_ZONE}.b-cdn.net/cyppp/CYPPP.pdf`}
+            href={storageFileUrl("cyppp/CYPPP.pdf")}
             className="text-green_accent underline"
             target="_blank"
           >

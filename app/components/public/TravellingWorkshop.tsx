@@ -3,6 +3,7 @@
 import { FC } from "react";
 import Title from "./Title";
 import { useTranslation } from "@/translation/TranslationContext";
+import { DownloadButton } from "./DownloadButton";
 
 const TravellingWorkshop: FC = () => {
   const { dictionary: dict } = useTranslation();
@@ -15,7 +16,11 @@ const TravellingWorkshop: FC = () => {
         <p className="mb-3">{dict.travellingWorkshop.p2}</p>
         <p className="mb-3">{dict.travellingWorkshop.p3}</p>
         <p className="mb-3">{dict.travellingWorkshop.p4}</p>
-        <p className="mb-3">{dict.travellingWorkshop.p5}</p>
+        <p className="mb-6">{dict.travellingWorkshop.p5}</p>
+        <DownloadButton
+          path="tw/TW_InformationLeaflet.pdf"
+          label={dict.travellingWorkshop.download}
+        />
       </div>
     </>
   );
