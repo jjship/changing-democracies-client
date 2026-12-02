@@ -95,6 +95,7 @@ type Dictionary = {
     p3: string;
     p4: string;
     p5: string;
+    download: string;
   };
   scrollDocumentary: ScrollDictionary;
 };
