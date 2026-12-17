@@ -11,9 +11,17 @@ import { getDictionary } from "../dictionaries";
 import { TranslationProvider } from "../context/TranslationContext";
 import { LangParam } from "@/types/langParam";
 
-// Enable ISR: regenerate page every hour (3600 seconds)
-// This ensures pages are statically generated at build time for fast indexing
-export const revalidate = 3600;
+export const revalidate = 86400;
+
+// Each page only renders its own language, falling back to EN.
+function forLanguage<T extends { languageCode: string }>(
+  items: T[],
+  languageCode: string,
+): T[] {
+  return items.filter(
+    (item) => item.languageCode === languageCode || item.languageCode === "EN",
+  );
+}
 
 // Optimize cache time for better performance
 const getNarrativesWithCaptions = cache(
@@ -47,16 +55,26 @@ const getNarrativesWithCaptions = cache(
       new Map<string, VideoSource>(),
     );
 
+    const code = lang.toUpperCase();
     const narrativesWithCaptions = narratives.map((narrative) => ({
       ...narrative,
+      titles: forLanguage(narrative.titles, code),
+      descriptions: forLanguage(narrative.descriptions, code),
       fragments: narrative.fragments.map((fragment) => {
+        const trimmed = {
+          ...fragment,
+          bios: forLanguage(fragment.bios, code),
+          country: {
+            ...fragment.country,
+            names: forLanguage(fragment.country.names, code),
+          },
+          otherPaths: fragment.otherPaths.map((other) => ({
+            ...other,
+            titles: forLanguage(other.titles, code),
+          })),
+        };
         const video = videoSources.get(fragment.guid);
-        return video
-          ? {
-              ...fragment,
-              ...video,
-            }
-          : fragment;
+        return video ? { ...trimmed, ...video } : trimmed;
       }),
     }));
 
@@ -83,13 +101,7 @@ function NarrativesLoading() {
 }
 
 // Narratives content component
-async function NarrativesContent({
-  lang,
-  narrativeId,
-}: {
-  lang: string;
-  narrativeId?: string;
-}) {
+async function NarrativesContent({ lang }: { lang: string }) {
   const dictionary = await getDictionary(lang.toLowerCase() as CDLanguages);
 
   try {
@@ -102,7 +114,6 @@ async function NarrativesContent({
           <NarrativesLayout
             narrationPaths={narratives}
             availableLanguageLabels={availableLanguageLabels}
-            initialNarrativeId={narrativeId}
           />
         </main>
       </TranslationProvider>
@@ -113,28 +124,19 @@ async function NarrativesContent({
     return (
       <TranslationProvider dictionary={dictionary}>
         <main>
-          <NarrativesLayout
-            narrationPaths={[]}
-            availableLanguageLabels={[]}
-            initialNarrativeId={narrativeId}
-          />
+          <NarrativesLayout narrationPaths={[]} availableLanguageLabels={[]} />
         </main>
       </TranslationProvider>
     );
   }
 }
 
-export default async function NarrativesPage(
-  props: LangParam & { searchParams: Promise<{ id?: string }> },
-) {
-  const searchParams = await props.searchParams;
-  const params = await props.params;
-  const { lang } = params;
-  const { id: narrativeId } = searchParams;
+export default async function NarrativesPage(props: LangParam) {
+  const { lang } = await props.params;
 
   return (
     <Suspense fallback={<NarrativesLoading />}>
-      <NarrativesContent lang={lang} narrativeId={narrativeId} />
+      <NarrativesContent lang={lang} />
     </Suspense>
   );
 }

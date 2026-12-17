@@ -39,13 +39,13 @@ export function TranslationProvider({
   const [currentDictionary, setCurrentDictionary] =
     useState<Dictionary>(dictionary);
 
-  // The middleware handles cookie setting automatically when routes change
-  // No need for manual localStorage management
+  useEffect(() => {
+    LanguageService.setCookieLanguage(currentLang);
+  }, [currentLang]);
 
   const setLanguage = (newLang: CDLanguages) => {
     if (newLang === currentLang) return;
 
-    // Navigate to the new language path - middleware will set the cookie
     const newPath = updateRouteLanguage(
       window.location.pathname,
       currentLang,

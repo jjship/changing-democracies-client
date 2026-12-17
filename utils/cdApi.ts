@@ -15,6 +15,9 @@ export type {
 
 import type { FragmentsResponse, TagCategoriesResponse } from "../types/api";
 
+// Shortest fetch revalidate sets the page's ISR interval, so keep in step with pages.
+const PUBLIC_DATA_REVALIDATE = 60 * 60 * 24;
+
 export const narrativesApi = {
   async getNarratives(): Promise<NarrationPath[]> {
     try {
@@ -22,7 +25,7 @@ export const narrativesApi = {
         endpoint: "/client-narratives",
         options: {
           method: "GET",
-          next: { revalidate: 60 * 60 },
+          next: { revalidate: PUBLIC_DATA_REVALIDATE },
         },
       });
     } catch (error) {
@@ -56,7 +59,7 @@ export const fragmentsApi = {
         method: "GET",
         next: params.disableCache
           ? { revalidate: 0 } // Set revalidate to 0 to disable cache
-          : { revalidate: 10 * 60 }, // Default: cache for 10 minutes
+          : { revalidate: PUBLIC_DATA_REVALIDATE },
       };
 
       return await cdApiRequest<FragmentsResponse>({
@@ -147,7 +150,7 @@ export const tagCategoriesApi = {
         endpoint: `/client-tag-categories?languageCode=${languageCode}`,
         options: {
           method: "GET",
-          next: { revalidate: 60 * 10 }, // 10 minutes cache
+          next: { revalidate: PUBLIC_DATA_REVALIDATE },
         },
       });
     } catch (error) {
