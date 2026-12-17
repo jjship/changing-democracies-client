@@ -66,20 +66,8 @@ export async function middleware(request: NextRequest) {
 
     return response;
   }
-  const locale = pathname.split("/")[1];
-  if (
-    (locales as readonly string[]).includes(locale) &&
-    (!cookieLocale || cookieLocale !== locale)
-  ) {
-    const response = NextResponse.next();
-    response.cookies.set("NEXT_LOCALE", locale, {
-      path: "/",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 30, // 30 days
-    });
-    return response;
-  }
-
+  // No Set-Cookie on locale pages: Vercel won't CDN-cache such responses.
+  // TranslationProvider keeps NEXT_LOCALE in sync on the client instead.
   return NextResponse.next();
 }
 

@@ -71,6 +71,19 @@ export class LanguageService {
   }
 
   /**
+   * Persist language in NEXT_LOCALE cookie (client-side only)
+   */
+  static setCookieLanguage(language: CDLanguages): void {
+    if (typeof window === "undefined") {
+      return;
+    }
+    if (this.getCookieLanguage() === language) {
+      return;
+    }
+    document.cookie = `NEXT_LOCALE=${language}; path=/; max-age=${60 * 60 * 24 * 30}; samesite=lax`;
+  }
+
+  /**
    * Get language from browser settings
    */
   static getBrowserLanguage(): CDLanguages | null {
@@ -149,6 +162,7 @@ export class LanguageService {
 export const getCurrentLanguage = LanguageService.getCurrentLanguage;
 export const getBrowserLanguage = LanguageService.getBrowserLanguage;
 export const getCookieLanguage = LanguageService.getCookieLanguage;
+export const setCookieLanguage = LanguageService.setCookieLanguage;
 export const normalizeLanguage = LanguageService.normalizeLanguage;
 export const toDisplayFormat = LanguageService.toDisplayFormat;
 export const fromDisplayFormat = LanguageService.fromDisplayFormat;

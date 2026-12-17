@@ -97,10 +97,9 @@ describe("middleware", () => {
     expect(res.status).toBe(200);
   });
 
-  it("sets NEXT_LOCALE cookie when cookie is missing and locale is in path", async () => {
+  it("does not set a cookie on locale pages, so the CDN can cache them", async () => {
     const res = await middleware(makeRequest("/nl/narratives"));
-    const setCookie = res.headers.get("set-cookie");
-    expect(setCookie).toContain("NEXT_LOCALE=nl");
+    expect(res.headers.get("set-cookie")).toBeNull();
   });
 });
 

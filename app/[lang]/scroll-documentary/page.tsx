@@ -13,7 +13,7 @@ import { TranslationProvider } from "../context/TranslationContext";
 import { CDLanguages } from "@/utils/i18n/languages";
 
 // Enable ISR: regenerate every 65 minutes (offset from narratives' 60min to avoid simultaneous revalidation bursts)
-export const revalidate = 3900;
+export const revalidate = 86400;
 
 async function getSlidesWithSources(): Promise<SlideWithSource[]> {
   const videosResult = await Promise.all(

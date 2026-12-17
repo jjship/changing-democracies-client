@@ -13,7 +13,6 @@ export const NavigationContainer: FC<NavigationProps> = (props) => {
       return;
     }
 
-    // The middleware will handle cookie setting when the route changes
     setLanguage(newLang as CDLanguages);
   };
 

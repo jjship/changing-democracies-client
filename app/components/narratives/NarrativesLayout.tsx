@@ -1,5 +1,6 @@
 "use client";
 import { FC } from "react";
+import { useSearchParams } from "next/navigation";
 import { Navigation } from "@/components/navigation/Navigation";
 import { NarrationPath } from "@/types/videosAndFilms";
 import NarrativesProgressBar from "./NarrativesProgressBar";
@@ -60,8 +61,9 @@ const NarrativesLayoutInner: FC = () => {
 const NarrativesLayout: FC<{
   narrationPaths: NarrationPath[];
   availableLanguageLabels: string[];
-  initialNarrativeId?: string;
-}> = ({ narrationPaths, availableLanguageLabels, initialNarrativeId }) => {
+}> = ({ narrationPaths, availableLanguageLabels }) => {
+  // Read on the client so the page itself stays static.
+  const initialNarrativeId = useSearchParams().get("id") ?? undefined;
   return (
     <NarrativesProvider
       narrationPaths={narrationPaths}

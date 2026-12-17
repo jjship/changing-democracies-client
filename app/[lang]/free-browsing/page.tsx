@@ -15,7 +15,7 @@ import { FreeBrowsingLayout } from "@/components/public/FreeBrowsingLayout";
 // film (?id=) is read on the client, so nothing here depends on the request.
 // Fetch errors are left to propagate: at build time they fail the build, and
 // during regeneration Next keeps serving the last good version.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const getFragments = cache(
   async (languageCode: string): Promise<FragmentsResponse> =>
